@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#101115" />
+  <title>3dzy — shape things your way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="3dzy home"><span class="brand-mark">3</span><span>3dzy</span><span class="brand-divider"></span><span class="project-name">untitled shape</span></a>
+    <div class="top-actions">
+      <span class="saved-status"><i></i> saved locally</span>
+      <button class="icon-btn" id="undo" title="Undo (Ctrl+Z)">↶</button><button class="icon-btn" id="redo" title="Redo (Ctrl+Y)">↷</button>
+      <button class="button button-quiet" id="save-project">Save project</button>
+      <button class="button button-primary" id="export-obj">Export model <span>↗</span></button>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar left-panel">
+      <section class="panel-section intro"><div class="section-kicker">WORKSPACE</div><div class="workspace-title">Your geometry<span class="tiny-dot"></span></div><p>Think in points. Build anything.</p></section>
+      <section class="panel-section tools-section"><div class="section-heading">TOOLS <span>01 — 06</span></div>
+        <div class="tool-grid">
+          <button class="tool active" data-tool="select"><span class="tool-icon cursor-icon">↖</span><span>Select</span><kbd>V</kbd></button>
+          <button class="tool" data-tool="vertex"><span class="tool-icon">＋</span><span>Vertex</span><kbd>1</kbd></button>
+          <button class="tool" data-tool="face"><span class="tool-icon face-icon">◇</span><span>Face</span><kbd>2</kbd></button>
+          <button class="tool" data-tool="measure"><span class="tool-icon measure-icon">⌁</span><span>Measure</span><kbd>3</kbd></button>
+        </div>
+        <div class="transform-tools"><button class="mini-tool" data-action="move"><span>✣</span> Move</button><button class="mini-tool" data-action="rotate"><span>⟳</span> Rotate</button><button class="mini-tool" data-action="scale"><span>↗</span> Scale</button></div>
+      </section>
+      <section class="panel-section scene-section"><div class="section-heading">SCENE <button class="add-btn" id="add-group" title="Add group">＋</button></div><div class="scene-tree" id="scene-tree"></div></section>
+      <section class="panel-section planes-section"><div class="section-heading">REFERENCE PLANES <button class="add-btn" id="add-plane" title="Save current plane">＋</button></div><div id="plane-list" class="plane-list"></div><div class="plane-hint"><span>i</span> Save a plane to work in its local coordinates.</div></section>
+      <div class="sidebar-footer"><span class="status-led"></span> All changes saved in this browser</div>
+    </aside>
+    <section class="viewport-wrap">
+      <div id="viewport"></div>
+      <div class="viewport-top"><div class="view-label"><span class="view-glyph">◉</span><span id="view-name">PERSPECTIVE</span><span class="view-separator">/</span><span>GLOBAL SPACE</span></div><div class="viewport-tools"><div class="plane-menu-wrap"><button id="plane-menu-button" class="view-button">▧ <span>Plane &amp; axes</span>⌄</button><div class="plane-menu" id="plane-menu"><div class="plane-menu-title">GLOBAL XZ DISPLAY</div><label class="display-toggle"><span>Global plane</span><input type="checkbox" id="show-global-plane" checked><i></i></label><label class="display-toggle"><span>XYZ axes</span><input type="checkbox" id="show-global-axes" checked><i></i></label><label class="opacity-control"><span>Plane opacity <b id="plane-opacity-value">12%</b></span><input type="range" id="plane-opacity" min="0" max="35" value="12"></label><div class="plane-menu-note">The white arrow marks global +X.</div></div></div><button id="reset-view" class="view-button">⌖ <span>Frame all</span></button></div></div>
+      <div class="axis-widget" id="axis-widget"><div class="axis-line axis-x"><i></i><b>X</b></div><div class="axis-line axis-y"><i></i><b>Y</b></div><div class="axis-line axis-z"><i></i><b>Z</b></div><div class="axis-origin"></div></div>
+      <div class="coordinate-card"><div class="coord-title"><span class="cone-mini">▲</span> YOUR MARKER <span class="live-pip"></span></div><div class="coord-row"><span>GLOBAL XYZ</span><b id="marker-pos">0.00, 0.00, 0.00</b></div><div class="coord-row"><span>PLANE XYZ</span><b id="local-pos">0.00, 0.00, 0.00</b></div><div class="coord-row"><span>HEADING</span><b id="marker-angle">0° <small>on plane</small></b></div><div class="coord-row"><span>ACTIVE PLANE</span><b id="active-plane-name">Global XZ</b></div></div>
+      <div class="viewport-help"><span>Drag to orbit</span><span class="help-dot">·</span><span>Scroll to zoom</span><span class="help-dot">·</span><span>Right-drag to pan</span></div>
+      <div class="selection-card" id="selection-card"><div class="selection-head"><span id="selection-kind">VERTEX</span><button id="clear-selection">×</button></div><div class="selection-name" id="selection-name">v1</div><div class="selection-detail" id="selection-detail">x 0.00 &nbsp; y 0.00 &nbsp; z 0.00</div></div>
+    </section>
+    <aside class="sidebar right-panel">
+      <section class="inspector-header"><div><div class="section-kicker">INSPECTOR</div><h2 id="inspector-title">Scene details</h2></div><button class="more-btn">···</button></section>
+      <section class="inspector-block"><div class="section-heading">MARKER POSITION <span class="coord-live">LIVE</span></div><div class="axis-inputs"><label><span class="axis-label x-label">X</span><input id="marker-x" value="0.00" inputmode="decimal" /><span class="axis-unit">u</span></label><label><span class="axis-label y-label">Y</span><input id="marker-y" value="0.00" inputmode="decimal" /><span class="axis-unit">u</span></label><label><span class="axis-label z-label">Z</span><input id="marker-z" value="0.00" inputmode="decimal" /><span class="axis-unit">u</span></label></div><div class="angle-control"><span>Heading on plane</span><div><input id="heading-input" value="0" inputmode="decimal" /><span>°</span></div></div></section>
+      <section class="inspector-block command-block"><div class="section-heading">COMMAND LINE <span>↵ ENTER</span></div><div class="command-wrap"><span class="command-chevron">›</span><input id="command-input" placeholder="Try ‘move right 2’" autocomplete="off" spellcheck="false" /><button id="run-command" aria-label="Run command">↵</button></div><div class="command-note" id="command-note">Commands move your marker, build geometry and set reference planes.</div><div class="command-chips"><button data-command="up 1">up 1</button><button data-command="right 1">right 1</button><button data-command="drop">drop</button><button data-command="face v1 v2 v3">face v1 v2 v3</button></div><button class="commands-link" id="show-commands">See all commands <span>↗</span></button></section>
+      <section class="inspector-block details-block"><div class="section-heading">SCENE STATS <span>LIVE</span></div><div class="stat-row"><span>Vertices</span><b id="vertex-count">0</b></div><div class="stat-row"><span>Edges</span><b id="edge-count">0</b></div><div class="stat-row"><span>Faces</span><b id="face-count">0</b></div><div class="stat-row"><span>Estimated OBJ size</span><b id="size-estimate">0 B</b></div></section>
+      <section class="inspector-block quick-info"><div class="quick-icon">✳</div><div><b>Start with a point</b><p>Move your marker, then drop a vertex. Select 3+ points to make a face.</p></div></section>
+      <div class="right-footer">3dzy <span>·</span> made for making</div>
+    </aside>
+  </main>
+  <div class="toast" id="toast"></div>
+  <div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-close" id="modal-close">×</button><div class="section-kicker">3DZY QUICK REFERENCE</div><h2>Build with commands</h2><p class="modal-sub">Type a command in the command line. Units are arbitrary and coordinates use the global XYZ system.</p><div class="command-guide"><div><code>up 2</code><span>Move forward on the active plane</span></div><div><code>back 1</code><span>Move backward on the active plane</span></div><div><code>left 1</code><span>Move left on the active plane</span></div><div><code>right 1</code><span>Move right on the active plane</span></div><div><code>drop</code><span>Place a vertex at your marker</span></div><div><code>drop 2 3 4</code><span>Place a vertex at global XYZ coordinates</span></div><div><code>edge v1 v2</code><span>Connect two vertices with an edge</span></div><div><code>face v1 v2 v3</code><span>Make a face from named vertices (3+)</span></div><div><code>move selected 1 0 0</code><span>Translate the selection in global XYZ</span></div><div><code>rotate selected y 90</code><span>Rotate the selection around an axis</span></div><div><code>scale selected 1.2</code><span>Scale the selection around its center</span></div><div><code>turn 30</code><span>Rotate your heading on this plane</span></div><div><code>tilt up 15</code><span>Tilt a saved reference plane</span></div><div><code>roll 15</code><span>Roll a saved plane around its pointing axis</span></div><div><code>plane r1</code><span>Save the active plane as a reference</span></div><div><code>set plane r1</code><span>Switch to a saved reference plane</span></div><div><code>select v1</code><span>Select a vertex, face or group by name</span></div><div><code>group create</code><span>Group the current selection</span></div><div><code>undo / redo</code><span>Step backward or forward through edits</span></div></div><div class="modal-foot">Tip: click a vertex in the viewport to select it. Hold Shift while clicking to add to selection.</div></div></div>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

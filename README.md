@@ -1,0 +1,36 @@
+# 3dzy
+
+3dzy is a small browser based 3D geometry editor. Move a cone marker with commands, drop vertices, make faces, and save reference planes for local movement. It runs as a static site and can be hosted on GitHub Pages.
+
+## Run it
+
+Serve the folder over HTTP in a modern browser with internet access. The browser blocks the Three.js module import when `index.html` is opened directly as a `file://` URL, which leaves the viewport blank. From this folder, run `python -m http.server 8000`, then open `http://localhost:8000`. Three.js and the UI fonts load from public CDNs. Project data is saved in the current browser's local storage.
+
+## GitHub Pages
+
+Push this repository to GitHub. In **Settings → Pages**, choose **GitHub Actions** as the build and deployment source. The included workflow publishes the static site from the repository root on pushes to `main`.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `up 2`, `back 1`, `left 1`, `right 1` | Move the marker in the active plane |
+| `rise 1`, `fall 1` | Move along the active plane normal |
+| `drop` | Add a vertex at the marker |
+| `drop 2 3 4` | Add a vertex at global XYZ coordinates |
+| `edge v1 v2` | Connect two vertices with an edge |
+| `face v1 v2 v3` | Create a face from named vertices |
+| `turn 30` | Rotate marker heading on the active plane |
+| `plane r1` | Save the current marker position and heading as a reference plane |
+| `set plane r1` | Make a saved reference plane active |
+| `tilt up 15`, `tilt down 15` | Tilt a saved reference plane |
+| `roll 15` | Roll a saved reference plane around the marker direction |
+| `select v1` | Select a named geometry item |
+| `group create [name]` | Group the current selection |
+| `undo`, `redo` | Step through geometry edits |
+
+Shift-click vertices to add them to a multi-selection. The Face tool creates a face once three or more vertices are selected.
+
+## Export
+
+Use **Export model** to download a Wavefront OBJ file. Use **Save project** to persist the current project in this browser.
