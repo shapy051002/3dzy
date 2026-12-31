@@ -22,6 +22,10 @@ Push this repository to GitHub. In **Settings → Pages**, choose **GitHub Actio
 | `drop 2 3 4` | Add a vertex at global XYZ coordinates |
 | `edge v1 v2` | Connect two vertices with an edge |
 | `face v1 v2 v3` | Create a face from named vertices |
+| `arc x1 z1 x2 z2 cx cz [segments]` | Create a curved edge on the active plane from endpoints and center (the endpoints must share a radius) |
+| `sphere x y z radius [slices] [stacks]` | Create a grouped, triangulated sphere mesh |
+| `cylinder x1 y1 z1 x2 y2 z2 radius [segments]` | Create a grouped cylinder between two global XYZ endpoints |
+| `hedronize selected 8` | Turn selected curves into 8 line segments or subdivide selected faces into a finer triangle mesh; a group can be named instead of `selected` |
 | `turn 30` | Turn the marker opposite the entered direction |
 | `plane p1` | Save a reference plane without changing the marker pose |
 | `set plane p1` | Make a saved reference plane active |
@@ -32,7 +36,7 @@ Push this repository to GitHub. In **Settings → Pages**, choose **GitHub Actio
 | `group create [name]` | Group the current selection |
 | `undo`, `redo` | Step through geometry edits |
 
-Shift-click vertices to add them to a multi-selection. The Face tool creates a face once three or more vertices are selected. Ctrl + left-drag box-selects vertices, edges and faces; Ctrl + left-click adds an object. Double-click empty viewport space also arms box selection. Click a command in the quick reference to put an editable template in the command line. The left panel keeps recent actions and undo/redo controls. Plane visibility is controlled by its eye button, and axis rulers can be toggled in Plane & axes.
+Shift-click vertices to add them to a multi-selection. The Face tool creates a face once three or more vertices are selected. Ctrl + left-drag box-selects vertices, edges and faces; Ctrl + left-click adds an object. Double-click empty viewport space also arms box selection. Empty viewport clicks do not create geometry; use `drop` to place a vertex at the marker. The Objects & Planes inspector has scrollable, collapsible categories. Expand an object to show actions and expand a group, face, or edge to inspect its members. Clone and Delete are available there; Delete also works with a selection and the Delete key. Click a command in the quick reference to put an editable template in the command line. The left panel keeps recent actions and undo/redo controls. Plane visibility is controlled by its eye button, and axis rulers can be toggled in Plane & axes.
 
 ## Export
 
