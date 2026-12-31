@@ -14,25 +14,25 @@ Push this repository to GitHub. In **Settings → Pages**, choose **GitHub Actio
 
 | Command | What it does |
 | --- | --- |
-| `fwd 2`, `back 1`, `left 1`, `right 1` | Move the marker in the active plane |
-| `pitch up 15`, `pitch down 15`, `pitch 20`, `level` | Point outside the current plane, set pitch, or align back to the plane |
-| `origin` | Return to the active reference plane origin |
+| `fwd 2`, `back 1`, `left 1`, `right 1` | Move the marker in the active plane and point it along the travel direction |
+| `pitch 15`, `pitch down 15`, `level` | Positive pitch points up; align back to the plane |
+| `origin`, `origin global` | Return to the active plane origin or global origin, pointing +X |
 | `rise 1`, `fall 1` | Move along the active plane normal |
 | `drop` | Add a vertex at the marker |
 | `drop 2 3 4` | Add a vertex at global XYZ coordinates |
 | `edge v1 v2` | Connect two vertices with an edge |
 | `face v1 v2 v3` | Create a face from named vertices |
-| `turn 30` | Rotate marker heading on the active plane |
-| `plane r1` | Save the current marker position and pointing direction as a reference plane |
-| `set plane r1` | Make a saved reference plane active |
+| `turn 30` | Turn the marker opposite the entered direction |
+| `plane p1` | Save a reference plane without changing the marker pose |
+| `set plane p1` | Make a saved reference plane active |
+| `move v1 1 0 0 p1` | Move geometry in a reference plane's local coordinates; omit `p1` for global XYZ |
 | `tilt up 15`, `tilt down 15` | Tilt a saved reference plane |
 | `roll 15` | Roll a saved reference plane around the marker direction |
 | `select v1` | Select a named geometry item |
 | `group create [name]` | Group the current selection |
 | `undo`, `redo` | Step through geometry edits |
 
-Shift-click vertices to add them to a multi-selection. The Face tool creates a face once three or more vertices are selected.
-Double-click empty viewport space to arm box selection, then drag a rectangle over vertices, edges and faces. Double-click a vertex, edge, or face to select it directly. Expand an inspector row for visibility, opacity, measurement, clone, group, delete, and **Add to command** controls. Lateral movement follows the updated left/right directions.
+Shift-click vertices to add them to a multi-selection. The Face tool creates a face once three or more vertices are selected. Ctrl + left-drag box-selects vertices, edges and faces; Ctrl + left-click adds an object. Double-click empty viewport space also arms box selection. Click a command in the quick reference to put an editable template in the command line. The left panel keeps recent actions and undo/redo controls. Plane visibility is controlled by its eye button, and axis rulers can be toggled in Plane & axes.
 
 ## Export
 
