@@ -14,14 +14,16 @@ Push this repository to GitHub. In **Settings → Pages**, choose **GitHub Actio
 
 | Command | What it does |
 | --- | --- |
-| `up 2`, `back 1`, `left 1`, `right 1` | Move the marker in the active plane |
+| `fwd 2`, `back 1`, `left 1`, `right 1` | Move the marker in the active plane |
+| `pitch up 15`, `pitch down 15`, `pitch 20`, `level` | Point outside the current plane, set pitch, or align back to the plane |
+| `origin` | Return to the active reference plane origin |
 | `rise 1`, `fall 1` | Move along the active plane normal |
 | `drop` | Add a vertex at the marker |
 | `drop 2 3 4` | Add a vertex at global XYZ coordinates |
 | `edge v1 v2` | Connect two vertices with an edge |
 | `face v1 v2 v3` | Create a face from named vertices |
 | `turn 30` | Rotate marker heading on the active plane |
-| `plane r1` | Save the current marker position and heading as a reference plane |
+| `plane r1` | Save the current marker position and pointing direction as a reference plane |
 | `set plane r1` | Make a saved reference plane active |
 | `tilt up 15`, `tilt down 15` | Tilt a saved reference plane |
 | `roll 15` | Roll a saved reference plane around the marker direction |
@@ -30,6 +32,7 @@ Push this repository to GitHub. In **Settings → Pages**, choose **GitHub Actio
 | `undo`, `redo` | Step through geometry edits |
 
 Shift-click vertices to add them to a multi-selection. The Face tool creates a face once three or more vertices are selected.
+Double-click empty viewport space to create a square on the active plane. Double-click a vertex, edge, or face to select it. The inspector object list shows geometry and reference plane details; select list items and use **＋ GROUP** to group them. Lateral movement follows the updated left/right directions.
 
 ## Export
 
