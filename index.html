@@ -12,12 +12,13 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="3dzy home"><span class="brand-mark">3</span><span>3dzy</span><span class="brand-divider"></span><span class="project-name">untitled shape</span></a>
+    <a class="brand" href="#" aria-label="3dzy home"><span class="brand-mark">3</span><span>3dzy</span></a>
+    <div class="project-tabs" id="project-tabs"></div><button class="new-project-btn" id="new-project" title="Create a new model">＋ New</button>
     <div class="top-actions">
       <span class="saved-status"><i></i> saved locally</span>
       <button class="icon-btn" id="undo" title="Undo (Ctrl+Z)">↶</button><button class="icon-btn" id="redo" title="Redo (Ctrl+Y)">↷</button>
-      <button class="button button-quiet" id="save-project">Save project</button>
-      <button class="button button-primary" id="export-obj">Export model <span>↗</span></button>
+      <button class="button button-quiet" id="save-project" title="Save this model in this browser">Save</button>
+      <button class="button button-primary" id="export-obj" title="Export geometry as an OBJ file for a 3D editor or game engine">Export OBJ <span>↗</span></button>
     </div>
   </header>
   <main class="layout">
@@ -38,6 +39,7 @@
     </aside>
     <section class="viewport-wrap">
       <div id="viewport"></div>
+      <div id="selection-marquee" class="selection-marquee"></div>
       <div class="viewport-top"><div class="view-label"><span class="view-glyph">◉</span><span id="view-name">PERSPECTIVE</span><span class="view-separator">/</span><span>GLOBAL SPACE</span></div><div class="viewport-tools"><div class="plane-menu-wrap"><button id="plane-menu-button" class="view-button">▧ <span>Plane &amp; axes</span>⌄</button><div class="plane-menu" id="plane-menu"><div class="plane-menu-title">GLOBAL XZ DISPLAY</div><label class="display-toggle"><span>Global plane</span><input type="checkbox" id="show-global-plane" checked><i></i></label><label class="display-toggle"><span>XYZ axes</span><input type="checkbox" id="show-global-axes" checked><i></i></label><label class="opacity-control"><span>Plane opacity <b id="plane-opacity-value">12%</b></span><input type="range" id="plane-opacity" min="0" max="35" value="12"></label><div class="plane-menu-note">The white arrow marks global +X.</div></div></div><button id="reset-view" class="view-button">⌖ <span>Frame all</span></button></div></div>
       <div class="axis-widget" id="axis-widget"><div class="axis-line axis-x"><i></i><b>X</b></div><div class="axis-line axis-y"><i></i><b>Y</b></div><div class="axis-line axis-z"><i></i><b>Z</b></div><div class="axis-origin"></div></div>
       <div class="coordinate-card"><div class="coord-title"><span class="cone-mini">▲</span> YOUR MARKER <span class="live-pip"></span></div><div class="coord-row"><span>GLOBAL XYZ</span><b id="marker-pos">0.00, 0.00, 0.00</b></div><div class="coord-row"><span>PLANE XYZ</span><b id="local-pos">0.00, 0.00, 0.00</b></div><div class="coord-row"><span>HEADING</span><b id="marker-angle">0° <small>on plane</small></b></div><div class="coord-row"><span>POINTER PITCH</span><b id="marker-pitch">0°</b></div><div class="coord-row"><span>ACTIVE PLANE</span><b id="active-plane-name">Global XZ</b></div></div>
@@ -49,7 +51,7 @@
       <section class="inspector-block"><div class="section-heading">MARKER POSITION <span class="coord-live">LIVE</span></div><div class="axis-inputs"><label><span class="axis-label x-label">X</span><input id="marker-x" value="0.00" inputmode="decimal" /><span class="axis-unit">u</span></label><label><span class="axis-label y-label">Y</span><input id="marker-y" value="0.00" inputmode="decimal" /><span class="axis-unit">u</span></label><label><span class="axis-label z-label">Z</span><input id="marker-z" value="0.00" inputmode="decimal" /><span class="axis-unit">u</span></label></div><div class="angle-control"><span>Heading on plane</span><div><input id="heading-input" value="0" inputmode="decimal" /><span>°</span></div></div><div class="angle-control"><span>Pointer pitch</span><div><input id="pitch-input" value="0" inputmode="decimal" /><span>°</span></div></div></section>
       <section class="inspector-block command-block"><div class="section-heading">COMMAND LINE <span>↵ ENTER</span></div><div class="command-wrap"><span class="command-chevron">›</span><input id="command-input" placeholder="Try ‘fwd 2’" autocomplete="off" spellcheck="false" /><button id="run-command" aria-label="Run command">↵</button></div><div class="command-note" id="command-note">Commands move your marker, build geometry and set reference planes.</div><div class="command-chips"><button data-command="fwd 1">fwd 1</button><button data-command="right 1">right 1</button><button data-command="drop">drop</button><button data-command="face v1 v2 v3">face v1 v2 v3</button></div><button class="commands-link" id="show-commands">See all commands <span>↗</span></button></section>
       <section class="inspector-block details-block"><div class="section-heading">SCENE STATS <span>LIVE</span></div><div class="stat-row"><span>Vertices</span><b id="vertex-count">0</b></div><div class="stat-row"><span>Edges</span><b id="edge-count">0</b></div><div class="stat-row"><span>Faces</span><b id="face-count">0</b></div><div class="stat-row"><span>Estimated OBJ size</span><b id="size-estimate">0 B</b></div></section>
-      <section class="inspector-block quick-info"><div class="quick-icon">✳</div><div><b>Start with a point</b><p>Move your marker, then drop a vertex. Select 3+ points to make a face.</p></div></section>
+      <section class="inspector-block quick-info"><div class="quick-icon">✳</div><div><b>Save vs Export</b><p>Save keeps an editable project in this browser. Export OBJ downloads geometry for Blender or a game engine; materials, UVs, rigging and engine setup may still be needed.</p></div></section>
       <section class="inspector-block object-list-block"><div class="section-heading">OBJECTS &amp; PLANES <button class="add-btn" id="create-group-list" title="Group selected objects">＋ GROUP</button></div><div id="object-list" class="object-list"></div></section>
       <div class="right-footer">3dzy <span>·</span> made for making</div>
     </aside>

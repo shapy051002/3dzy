@@ -4,7 +4,7 @@
 
 ## Run it
 
-Serve the folder over HTTP in a modern browser with internet access. The browser blocks the Three.js module import when `index.html` is opened directly as a `file://` URL, which leaves the viewport blank. From this folder, run `python -m http.server 8000`, then open `http://localhost:8000`. Three.js and the UI fonts load from public CDNs. Project data is saved in the current browser's local storage.
+Serve the folder over HTTP in a modern browser with internet access. The browser blocks the Three.js module import when `index.html` is opened directly as a `file://` URL, which leaves the viewport blank. From this folder, run `python -m http.server 8000`, then open `http://localhost:8000`. Three.js and the UI fonts load from public CDNs. Project data is saved in the current browser's local storage. Use the top tabs to create, switch between, save, and delete multiple models.
 
 ## GitHub Pages
 
@@ -32,8 +32,8 @@ Push this repository to GitHub. In **Settings → Pages**, choose **GitHub Actio
 | `undo`, `redo` | Step through geometry edits |
 
 Shift-click vertices to add them to a multi-selection. The Face tool creates a face once three or more vertices are selected.
-Double-click empty viewport space to create a square on the active plane. Double-click a vertex, edge, or face to select it. The inspector object list shows geometry and reference plane details; select list items and use **＋ GROUP** to group them. Lateral movement follows the updated left/right directions.
+Double-click empty viewport space to arm box selection, then drag a rectangle over vertices, edges and faces. Double-click a vertex, edge, or face to select it directly. Expand an inspector row for visibility, opacity, measurement, clone, group, delete, and **Add to command** controls. Lateral movement follows the updated left/right directions.
 
 ## Export
 
-Use **Export model** to download a Wavefront OBJ file. Use **Save project** to persist the current project in this browser.
+**Save** keeps the editable project in this browser. **Export OBJ** downloads geometry for another 3D tool. OBJ is a common interchange format, but game-ready assets can still need UVs, materials, collision setup, rigging, scale adjustments, and engine-specific import settings.
